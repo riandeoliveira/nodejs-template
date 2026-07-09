@@ -62,7 +62,7 @@ src/
 
 ## 🔧 Ao clonar (checklist)
 
-- [ ] Renomear `name` no `package.json` e o `container_name` no `docker-compose.yml`
+- [ ] Rode `./bootstrap.sh "Meu Novo Projeto"` — renomeia o projeto, reseta o histórico do git e cria a tag `v0.1.0` (o script se auto-deleta)
 - [ ] Ajustar o schema de env em `src/config/env.ts` e o `.env.example`
-- [ ] Reescrever este README pro projeto de verdade
+- [ ] Reescrever a descrição deste README pro projeto de verdade
 - [ ] Descomentar `ports`/banco no compose, se for um servidor

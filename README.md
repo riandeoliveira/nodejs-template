@@ -62,7 +62,7 @@ src/
 
 ## 🔧 After cloning (checklist)
 
-- [ ] Rename `name` in `package.json` and `container_name` in `docker-compose.yml`
+- [ ] Run `./bootstrap.sh "My New Project"` — renames the project, resets git history and tags `v0.1.0` (the script then deletes itself)
 - [ ] Adjust the env schema in `src/config/env.ts` and `.env.example`
-- [ ] Rewrite this README for the actual project
+- [ ] Rewrite this README's description for the actual project
 - [ ] Uncomment `ports`/database in compose if it's a server

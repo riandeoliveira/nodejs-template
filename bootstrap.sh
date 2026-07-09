@@ -32,8 +32,8 @@ main() {
   echo "→ Project name : $title"
   echo "→ Package slug : $slug"
 
-  # package.json "name"
-  npm pkg set name="$slug" >/dev/null
+  # package.json "name" + reset version to 0.1.0 (the template itself may be higher)
+  npm pkg set name="$slug" version="0.1.0" >/dev/null
 
   # README titles (replace the first line / H1)
   local f

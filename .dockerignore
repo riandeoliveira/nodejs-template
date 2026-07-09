@@ -1,0 +1,26 @@
+# Git (important: without this, husky/prepare tries to find .git during the build)
+.git
+.gitignore
+.github
+.husky
+
+# Dependencies and build output — reinstalled/recompiled inside the image
+node_modules
+dist
+
+# Secrets — provided via env_file in compose, not baked into the image
+.env
+.env.*
+!.env.example
+
+# Editor/log noise
+*.log
+.vscode
+.idea
+.DS_Store
+NOTES.md
+
+# Docker itself
+Dockerfile
+.dockerignore
+docker-compose.yml

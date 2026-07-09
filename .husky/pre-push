@@ -1,0 +1,27 @@
+z40=0000000000000000000000000000000000000000
+
+# Quality gate: lint (Biome, CI mode without auto-fix) + type check.
+# Blocks the push if either fails. Build is left to CI (avoids running tsc twice).
+echo "🔍 Checking the code before pushing..."
+pnpm exec biome ci . || exit 1
+pnpm typecheck || exit 1
+
+read_version() {
+  sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1
+}
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = "refs/heads/main" ] || continue
+  [ "$remote_sha" = "$z40" ] && continue
+
+  remote_version=$(git show "$remote_sha:package.json" 2>/dev/null | read_version)
+  local_version=$(read_version < package.json)
+
+  if [ -n "$local_version" ] && [ "$local_version" = "$remote_version" ]; then
+    echo "❌ Push blocked: version ($local_version) hasn't changed since the remote."
+    echo "   Run 'npm version patch' (or minor) before pushing to main."
+    exit 1
+  fi
+done
+
+exit 0
